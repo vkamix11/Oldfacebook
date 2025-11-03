@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>facebook</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lucida Grande', Tahoma, Verdana, Arial, sans-serif;
+            background-color: #fff;
+        }
+
+        .header {
+            background: linear-gradient(to bottom, #6d84b4 0%, #3b5998 100%);
+            padding: 5px 0;
+            border-bottom: 1px solid #29447e;
+        }
+
+        .header-content {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-box {
+            background: white;
+            padding: 3px;
+            border-radius: 2px;
+        }
+
+        .search-box input {
+            border: none;
+            padding: 3px 5px;
+            font-size: 11px;
+            width: 400px;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .header-links a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 20px auto;
+            display: flex;
+            gap: 10px;
+            padding: 0 10px;
+        }
+
+        .sidebar {
+            width: 180px;
+        }
+
+        .profile-box {
+            background: white;
+            border: 1px solid #d0d0d0;
+            margin-bottom: 10px;
+            padding: 10px;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            background: #3b5998;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .profile-pic:hover {
+            background: #2d4373;
+        }
+
+        .profile-name {
+            font-weight: bold;
+            font-size: 13px;
+            color: #3b5998;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+
+        .profile-name:hover {
+            text-decoration: underline;
+        }
+
+        .profile-link {
+            font-size: 11px;
+            color: #3b5998;
+            display: block;
+            margin: 3px 0;
+            cursor: pointer;
+        }
+
+        .profile-link:hover {
+            text-decoration: underline;
+        }
+
+        .sidebar-section {
+            background: white;
+            border: 1px solid #d0d0d0;
+            margin-bottom: 10px;
+            padding: 10px;
+        }
+
+        .sidebar-title {
+            font-weight: bold;
+            font-size: 11px;
+            color: #333;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-item {
+            font-size: 11px;
+            color: #3b5998;
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+
+        .sidebar-item:hover {
+            text-decoration: underline;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        .status-box {
+            background: white;
+            border: 1px solid #d0d0d0;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .status-input {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #bdc7d8;
+            font-size: 11px;
+            resize: vertical;
+            min-height: 40px;
+        }
+
+        .status-buttons {
+            margin-top: 8px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 3px 8px;
+            background: #5b74a8;
+            color: white;
+            border: 1px solid #29447e;
+            font-size: 11px;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        .btn:hover {
+            background: #4c66a1;
+        }
+
+        .feed-item {
+            background: white;
+            border: 1px solid #d0d0d0;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .feed-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .feed-avatar {
+            width: 40px;
+            height: 40px;
+            background: #3b5998;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .feed-author {
+            font-weight: bold;
+            font-size: 12px;
+            color: #3b5998;
+        }
+
+        .feed-time {
+            font-size: 10px;
+            color: #999;
+        }
+
+        .feed-content {
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .feed-actions {
+            border-top: 1px solid #e5e5e5;
+            padding-top: 8px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .feed-action {
+            font-size: 11px;
+            color: #3b5998;
+            cursor: pointer;
+        }
+
+        .feed-action:hover {
+            text-decoration: underline;
+        }
+
+        .feed-action.liked {
+            font-weight: bold;
+            color: #5890ff;
+        }
+
+        .right-sidebar {
+            width: 180px;
+        }
+
+        .ads-box {
+            background: white;
+            border: 1px solid #d0d0d0;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .ads-title {
+            font-size: 10px;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .ad-item {
+            font-size: 11px;
+            margin: 8px 0;
+            padding: 8px;
+            background: #f7f7f7;
+            border: 1px solid #e5e5e5;
+            cursor: pointer;
+        }
+
+        .ad-item:hover {
+            background: #efefef;
+        }
+
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: white;
+            border: 1px solid #d0d0d0;
+            padding: 15px;
+        }
+
+        .photo-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            border: 2px solid #d0d0d0;
+            transition: transform 0.2s;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+            border-color: #3b5998;
+        }
+
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            background: white;
+            border: 1px solid #d0d0d0;
+            padding: 15px;
+        }
+
+        .friend-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #e5e5e5;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .friend-item:hover {
+            background: #f7f7f7;
+        }
+
+        .friend-avatar {
+            width: 50px;
+            height: 50px;
+            background: #3b5998;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .friend-name {
+            font-weight: bold;
+            font-size: 13px;
+            color: #3b5998;
+        }
+
+        .friend-info {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .profile-header {
+            background: white;
+            border: 1px solid #d0d0d0;
+            padding: 20px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .profile-pic-large {
+            width: 120px;
+            height: 120px;
+            background: #3b5998;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .profile-info h2 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .profile-stat {
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .profile-stat:hover {
+            text-decoration: underline;
+        }
+
+        .profile-stat-number {
+            font-weight: bold;
+            color: #3b5998;
+        }
+
+        .photo-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-modal.active {
+            display: flex;
+        }
+
+        .photo-modal-content {
+            max-width: 800px;
+            background: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        .photo-modal-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 100px;
+            margin-bottom: 15px;
+        }
+
+        .photo-modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #3b5998;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 3px;
+        }
+
+        .photo-modal-close:hover {
+            background: #2d4373;
+        }
+
+        .page-title {
+            background: white;
+            border: 1px solid #d0d0d0;
+            padding: 15px;
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .content-list {
+            background: white;
+            border: 1px solid #d0d0d0;
+            padding: 15px;
+        }
+
+        .content-item {
+            padding: 12px;
+            border-bottom: 1px solid #e5e5e5;
+            cursor: pointer;
+        }
+
+        .content-item:hover {
+            background: #f7f7f7;
+        }
+
+        .content-item:last-child {
+            border-bottom: none;
+        }
+
+        .content-item-title {
+            font-weight: bold;
+            font-size: 13px;
+            color: #3b5998;
+            margin-bottom: 5px;
+        }
+
+        .content-item-desc {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .edit-form {
+            background: white;
+            border: 1px solid #d0d0d0;
+            padding: 20px;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #bdc7d8;
+            font-size: 11px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .comments-section {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .comment {
+            background: #f7f7f7;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: #3b5998;
+            margin-bottom: 3px;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // WSZYSTKIE FUNKCJE NA SAMEJ GÓRZE PRZED HTML
+        
+        // Przełączanie stron
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        // Lubienie postów
+        function likePost(element) {
+            if (element.classList.contains('liked')) {
+                element.classList.remove('liked');
+                element.textContent = 'Lubię to';
+            } else {
+                element.classList.add('liked');
+                const currentText = element.textContent;
+                if (currentText.includes('(')) {
+                    const num = parseInt(currentText.match(/\d+/)[0]) + 1;
+                    element.textContent = 'Lubię to (' + num + ')';
+                } else {
+                    element.textContent = 'Lubię to (1)';
+                }
+            }
+        }
+
+        // Komentowanie
+        function commentPost(element) {
+            const comment = prompt('Wpisz komentarz:');
+            if (comment && comment.trim()) {
+                const feedItem = element.closest('.feed-item');
+                let commentsSection = feedItem.querySelector('.comments-section');
+                
+                if (!commentsSection) {
+                    commentsSection = document.createElement('div');
+                    commentsSection.className = 'comments-section';
+                    feedItem.appendChild(commentsSection);
+                }
+                
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'comment';
+                commentDiv.innerHTML = '<div class="comment-author">Ty</div>' + comment;
+                commentsSection.appendChild(commentDiv);
+                
+                alert('Komentarz dodany!');
+            }
+        }
+
+        // Status
+        function shareStatus() {
+            const statusInput = document.getElementById('statusInput');
+            const status = statusInput.value;
+            if (status.trim()) {
+                const feed = document.getElementById('home');
+                const newPost = document.createElement('div');
+                newPost.className = 'feed-item';
+                newPost.innerHTML = '<div class="feed-header"><div class="feed-avatar">' + 
+                    document.getElementById('sidebarInitials').textContent + 
+                    '</div><div><div class="feed-author">' + 
+                    document.getElementById('sidebarName').textContent + 
+                    '</div><div class="feed-time">Przed chwilą</div></div></div>' +
+                    '<div class="feed-content">' + status + '</div>' +
+                    '<div class="feed-actions">' +
+                    '<a class="feed-action" onclick="likePost(this)">Lubię to</a>' +
+                    '<a class="feed-action" onclick="commentPost(this)">Komentarz</a>' +
+                    '<a class="feed-action" onclick="alert(\'Post udostępniony!\')">Udostępnij</a>' +
+                    '</div>';
+                feed.insertBefore(newPost, feed.children[1]);
+                statusInput.value = '';
+                alert('Status opublikowany!');
+            } else {
+                alert('Wpisz coś najpierw!');
+            }
+        }
+
+        // Zdjęcia
+        let currentPhotoLikes = {};
+        
+        function openPhoto(num, emoji) {
+            document.getElementById('modalImage').textContent = emoji;
+            document.getElementById('modalInfo').textContent = 'Zdjęcie #' + num + ' - Dodano ' + num + ' dni temu';
+            document.getElementById('photoModal').classList.add('active');
+            
+            const likeBtn = document.getElementById('photoLikeBtn');
+            if (currentPhotoLikes[num]) {
+                likeBtn.classList.add('liked');
+                likeBtn.textContent = 'Lubię to (1)';
+            } else {
+                likeBtn.classList.remove('liked');
+                likeBtn.textContent = 'Lubię to';
+            }
+            likeBtn.setAttribute('data-photo', num);
+        }
+
+        function closePhoto() {
+            document.getElementById('photoModal').classList.remove('active');
+        }
+
+        function likePhoto() {
+            const likeBtn = document.getElementById('photoLikeBtn');
+            const photoNum = likeBtn.getAttribute('data-photo');
+            
+            if (currentPhotoLikes[photoNum]) {
+                delete currentPhotoLikes[photoNum];
+                likeBtn.classList.remove('liked');
+                likeBtn.textContent = 'Lubię to';
+            } else {
+                currentPhotoLikes[photoNum] = true;
+                likeBtn.classList.add('liked');
+                likeBtn.textContent = 'Lubię to (1)';
+            }
+        }
+
+        // Profil
+        function loadProfile() {
+            const data = {
+                name: localStorage.getItem('fb_name') || 'Jan Kowalski',
+                city: localStorage.getItem('fb_city') || 'Dąbrowa Górnicza',
+                birth: localStorage.getItem('fb_birth') || '15 marca 1990',
+                about: localStorage.getItem('fb_about') || 'Witaj na moim profilu! Interesuję się technologią, fotografią i podróżami. Stary Facebook to były najlepsze czasy internetu! 😊'
+            };
+            
+            document.getElementById('profileName').textContent = data.name;
+            document.getElementById('profileCity').textContent = data.city + ', Poland';
+            document.getElementById('profileBirth').textContent = 'Urodzony: ' + data.birth;
+            document.getElementById('profileAbout').textContent = data.about;
+            document.getElementById('sidebarName').textContent = data.name;
+            
+            const initials = data.name.split(' ').map(function(n) { return n[0]; }).join('');
+            document.getElementById('sidebarInitials').textContent = initials;
+            document.getElementById('profileInitials').textContent = initials;
+            
+            document.getElementById('editName').value = data.name;
+            document.getElementById('editCity').value = data.city;
+            document.getElementById('editBirth').value = data.birth;
+            document.getElementById('editAbout').value = data.about;
+        }
+
+        function saveProfile() {
+            const name = document.getElementById('editName').value;
+            const city = document.getElementById('editCity').value;
+            const birth = document.getElementById('editBirth').value;
+            const about = document.getElementById('editAbout').value;
+            
+            localStorage.setItem('fb_name', name);
+            localStorage.setItem('fb_city', city);
+            localStorage.setItem('fb_birth', birth);
+            localStorage.setItem('fb_about', about);
+            
+            loadProfile();
+            showPage('profile');
+            alert('Profil został zaktualizowany!');
+        }
+
+        // Inicjalizacja po załadowaniu strony
+        window.addEventListener('DOMContentLoaded', function() {
+            loadProfile();
+            
+            document.getElementById('photoModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closePhoto();
+                }
+            });
+        });
+    </script>
+
+    <!-- Photo Modal -->
+    <div class="photo-modal" id="photoModal">
+        <div class="photo-modal-content">
+            <button class="photo-modal-close" onclick="closePhoto()">✕</button>
+            <div class="photo-modal-image" id="modalImage">📷</div>
+            <div style="padding: 10px;">
+                <div id="modalInfo" style="font-size: 13px; margin-bottom: 10px;">Zdjęcie #1</div>
+                <div class="feed-actions">
+                    <a class="feed-action" id="photoLikeBtn" onclick="likePhoto()">Lubię to</a>
+                    <a class="feed-action" onclick="alert('Dodaj komentarz')">Komentarz</a>
+                    <a class="feed-action" onclick="alert('Udostępniono!')">Udostępnij</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <a class="logo" onclick="showPage('home')">facebook</a>
+            <div class="search-box">
+                <input type="text" placeholder="Szukaj">
+            </div>
+            <div class="header-links">
+                <a onclick="showPage('home')">Strona główna</a>
+                <a onclick="showPage('profile')">Profil</a>
+                <a onclick="showPage('friends')">Znajomi</a>
+                <a onclick="alert('Wylogowano!')">Wyloguj</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="profile-box">
+                <div class="profile-pic" onclick="showPage('profile')"><span id="sidebarInitials">JK</span></div>
+                <div class="profile-name" onclick="showPage('profile')" id="sidebarName">Jan Kowalski</div>
+                <a class="profile-link" onclick="showPage('edit-profile')">Edytuj profil</a>
+                <a class="profile-link" onclick="showPage('photos')">Zobacz wszystkie zdjęcia</a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Aplikacje</div>
+                <a class="sidebar-item" onclick="showPage('photos')">Zdjęcia</a>
+                <a class="sidebar-item" onclick="showPage('events')">Wydarzenia</a>
+                <a class="sidebar-item" onclick="showPage('groups')">Grupy</a>
+                <a class="sidebar-item" onclick="showPage('notes')">Notatki</a>
+                <a class="sidebar-item" onclick="showPage('links')">Linki</a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Znajomi (247)</div>
+                <a class="sidebar-item" onclick="showPage('friends')">Zobacz wszystkich znajomych</a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Home Page -->
+            <div id="home" class="page-content active">
+                <div class="status-box">
+                    <textarea class="status-input" id="statusInput" placeholder="Co słychać?"></textarea>
+                    <div class="status-buttons">
+                        <button class="btn" onclick="shareStatus()">Udostępnij</button>
+                        <button class="btn" onclick="alert('Wybierz zdjęcie')">Zdjęcie</button>
+                        <button class="btn" onclick="alert('Dodaj link')">Link</button>
+                    </div>
+                </div>
+
+                <div class="feed-item">
+                    <div class="feed-header">
+                        <div class="feed-avatar">AS</div>
+                        <div>
+                            <div class="feed-author">Anna Szymańska</div>
+                            <div class="feed-time">2 godziny temu</div>
+                        </div>
+                    </div>
+                    <div class="feed-content">
+                        Wspaniały dzień na spacer! Pogoda jest cudowna ☀️
+                    </div>
+                    <div class="feed-actions">
+                        <a class="feed-action" onclick="likePost(this)">Lubię to</a>
+                        <a class="feed-action" onclick="commentPost(this)">Komentarz</a>
+                        <a class="feed-action" onclick="alert('Post udostępniony!')">Udostępnij</a>
+                    </div>
+                </div>
+
+                <div class="feed-item">
+                    <div class="feed-header">
+                        <div class="feed-avatar">PW</div>
+                        <div>
+                            <div class="feed-author">Piotr Wiśniewski</div>
+                            <div class="feed-time">5 godzin temu</div>
+                        </div>
+                    </div>
+                    <div class="feed-content">
+                        Ktoś wybiera się dziś wieczorem do kina?
+                    </div>
+                    <div class="feed-actions">
+                        <a class="feed-action" onclick="likePost(this)">Lubię to</a>
+                        <a class="feed-action" onclick="commentPost(this)">Komentarz</a>
+                        <a class="feed-action" onclick="alert('Post udostępniony!')">Udostępnij</a>
+                    </div>
+                </div>
+
+                <div class="feed-item">
+                    <div class="feed-header">
+                        <div class="feed-avatar">MK</div>
+                        <div>
+                            <div class="feed-author">Monika Kowalczyk</div>
+                            <div class="feed-time">wczoraj o 18:32</div>
+                        </div>
+                    </div>
+                    <div class="feed-content">
+                        Dzisiaj przepis na pyszne ciasto czekoladowe! 🍰
+                    </div>
+                    <div class="feed-actions">
+                        <a class="feed-action" onclick="likePost(this)">Lubię to</a>
+                        <a class="feed-action" onclick="commentPost(this)">Komentarz</a>
+                        <a class="feed-action" onclick="alert('Post udostępniony!')">Udostępnij</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Profile Page -->
+            <div id="edit-profile" class="page-content">
+                <div class="page-title">Edytuj profil</div>
+                <div class="edit-form">
+                    <div class="form-group">
+                        <label>Imię i nazwisko:</label>
+                        <input type="text" id="editName" placeholder="Jan Kowalski">
+                    </div>
+                    <div class="form-group">
+                        <label>Miasto:</label>
+                        <input type="text" id="editCity" placeholder="Dąbrowa Górnicza">
+                    </div>
+                    <div class="form-group">
+                        <label>Data urodzenia:</label>
+                        <input type="text" id="editBirth" placeholder="15 marca 1990">
+                    </div>
+                    <div class="form-group">
+                        <label>O mnie:</label>
+                        <textarea id="editAbout" placeholder="Napisz coś o sobie..."></textarea>
+                    </div>
+                    <button class="btn" onclick="saveProfile()">Zapisz zmiany</button>
+                    <button class="btn" onclick="showPage('profile')" style="background: #ccc; border-color: #999;">Anuluj</button>
+                </div>
+            </div>
+
+            <!-- Photos Page -->
+            <div id="photos" class="page-content">
+                <div class="page-title">Twoje zdjęcia (6 zdjęć)</div>
+                <div class="photos-grid">
+                    <div class="photo-item" onclick="openPhoto(1, '📷')">📷</div>
+                    <div class="photo-item" onclick="openPhoto(2, '🌅')">🌅</div>
+                    <div class="photo-item" onclick="openPhoto(3, '🎉')">🎉</div>
+                    <div class="photo-item" onclick="openPhoto(4, '🏖️')">🏖️</div>
+                    <div class="photo-item" onclick="openPhoto(5, '🎂')">🎂</div>
+                    <div class="photo-item" onclick="openPhoto(6, '🌸')">🌸</div>
+                </div>
+            </div>
+
+            <!-- Friends Page -->
+            <div id="friends" class="page-content">
+                <div class="page-title">Znajomi (247)</div>
+                <div class="friends-grid">
+                    <div class="friend-item" onclick="alert('Profil: Anna Szymańska')">
+                        <div class="friend-avatar">AS</div>
+                        <div>
+                            <div class="friend-name">Anna Szymańska</div>
+                            <div class="friend-info">15 wspólnych znajomych
